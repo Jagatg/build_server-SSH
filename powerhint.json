@@ -1,0 +1,130 @@
+{
+  "Nodes": [
+    {
+      "Name": "CpuPolicy0MinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Values": [
+        "2001000",
+        "1917000",
+        "1834000",
+        "1767000",
+        "1700000",
+        "1633000",
+        "1533000",
+        "1466000",
+        "1400000",
+        "1308000",
+        "1216000",
+        "1125000",
+        "1056000",
+        "987000",
+        "918000",
+        "850000"
+      ],
+      "DefaultIndex": 15,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CpuPolicy0MaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+      "Values": [
+        "2001000",
+        "1917000",
+        "1834000",
+        "1767000",
+        "1700000",
+        "1633000",
+        "1533000",
+        "1466000",
+        "1400000",
+        "1308000",
+        "1216000",
+        "1125000",
+        "1056000",
+        "987000",
+        "918000",
+        "850000"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "PowerVRGE8300BoostFreq",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "0",
+        "1",
+        "2"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "DdrOppRequest",
+      "Path": "/sys/devices/platform/10012000.dvfsrc/helio-dvfsrc/dvfsrc_req_ddr_opp",
+      "Values": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true,
+      "WriteOnly": true
+    },
+    {
+      "Name": "TopAppSchedTuneBoost",
+      "Path": "/dev/stune/top-app/schedtune.boost",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    }
+  ],
+  "Actions": [
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CpuPolicy0MinFreq",
+      "Duration": 0,
+      "Value": "1216000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CpuPolicy0MinFreq",
+      "Duration": 1200,
+      "Value": "1466000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "CpuPolicy0MinFreq",
+      "Duration": 300,
+      "Value": "1400000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "PowerVRGE8300BoostFreq",
+      "Duration": 300,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "DdrOppRequest",
+      "Duration": 300,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CpuPolicy0MaxFreq",
+      "Duration": 0,
+      "Value": "1533000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "TopAppSchedTuneBoost",
+      "Duration": 0,
+      "Value": "0"
+    }
+  ]
+}
